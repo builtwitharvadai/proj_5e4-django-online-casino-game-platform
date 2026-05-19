@@ -1,0 +1,38 @@
+{
+  "files_created": [
+    "requirements.txt",
+    ".env.example",
+    ".flake8",
+    "pytest.ini",
+    "manage.py",
+    "casino_project/__init__.py",
+    "casino_project/settings/__init__.py",
+    "casino_project/settings/base.py"
+  ],
+  "files_modified": [
+    ".gitignore"
+  ],
+  "decisions": [
+    {
+      "what": "Skipped creation of README.md (spec 002)",
+      "why": "User-level rule 10 forbids creating any markdown (.md) files; spec-level rules also reiterate this prohibition."
+    },
+    {
+      "what": "Replaced the existing default Python .gitignore with a Django-tailored one",
+      "why": "Spec 001 required Python+Django patterns including media/, staticfiles/, db.sqlite3, IDE dirs, OS files; merged the most relevant existing entries while ensuring all required patterns are present."
+    },
+    {
+      "what": "casino_project/settings/__init__.py imports development by default with production branch on ENVIRONMENT=production",
+      "why": "Spec 009 calls for environment-based dispatch with fallback to development."
+    },
+    {
+      "what": "base.py loads SECRET_KEY via decouple.config without a default",
+      "why": "Spec 010 says 'Load SECRET_KEY from environment'; supplying a default would mask misconfiguration."
+    }
+  ],
+  "tools_used": [
+    "Read",
+    "Grep",
+    "Write"
+  ]
+}
